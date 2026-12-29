@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣外銷訂單：AI 算力需求下的外貿動能｜第五組期末簡報</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-slide: #ffffff;
+      --bg-cover-a: #0b1930;
+      --bg-cover-b: #16325c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --border: #e2e8f0;
+      --card-bg: #f8fafc;
+      --shadow: 0 20px 45px -15px rgba(2, 6, 23, 0.45);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px 14px;
+      gap: 10px;
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 4px 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+    }
+
+    .nav-pill.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Slide viewport */
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-slide);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, var(--bg-cover-a) 0%, var(--bg-cover-b) 55%, #0c4a6e 100%);
+      color: #ffffff;
+      justify-content: space-between;
+      padding: 54px 64px 44px;
+    }
+
+    .slide-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.22), transparent 34%),
+        radial-gradient(circle at 18% 85%, rgba(13, 148, 136, 0.18), transparent 36%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+      pointer-events: none;
+    }
+
+    .cover-top, .cover-mid, .cover-bot {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-eyebrow {
+      font-size: 20px;
+      color: #7dd3fc;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .cover-title {
+      font-size: clamp(32px, 4.2vw, 56px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .cover-title span {
+      color: #38bdf8;
+    }
+
+    .cover-course {
+      font-size: 20px;
+      color: #e2e8f0;
+      border-left: 4px solid #38bdf8;
+      padding-left: 16px;
+      margin-top: 10px;
+    }
+
+    .cover-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 20px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .cover-meta-strong {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    /* Content Slides Header & Footer */
+    .slide-header {
+      padding: 26px 40px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      background: #ffffff;
+    }
+
+    .slide-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .slide-page-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 24px 40px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      padding: 10px 40px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Utility Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-banner {
+      background: linear-gradient(135deg, #0f4c81 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: clamp(30px, 3.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .kpi-note {
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e0f2fe;
+    }
+
+    .chart-box {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      width: 100%;
+    }
+
+    /* Slide 1 product mini grid */
+    .insight-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .insight-card.teal {
+      border-left-color: var(--teal);
+    }
+
+    .insight-card h4 {
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .insight-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tag.up {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .tag.down {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    /* Slide 2 Pros/Cons */
+    .panel-opp {
+      background: var(--teal-bg);
+      border: 1px solid #99f6e4;
+      border-top: 5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .panel-risk {
+      background: var(--rose-bg);
+      border: 1px solid #fecdd3;
+      border-top: 5px solid var(--rose);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-opp .panel-title { color: #0f766e; }
+    .panel-risk .panel-title { color: #be123c; }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .panel-opp .clean-list li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 12px;
+      top: 2px;
+    }
+
+    .panel-risk .clean-list li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: var(--rose);
+      font-size: 12px;
+      top: 2px;
+    }
+
+    .conclusion-bar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      font-size: 16px;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .conclusion-label {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Slide 3 Reasons */
+    .reason-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .reason-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--primary-light);
+      min-width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reason-card h4 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .reason-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .surprise-stat {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .surprise-stat .big {
+      font-size: 26px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    /* Slide 4 Top-Down Flow */
+    .equation-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .eq-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .eq-box.highlight {
+      background: linear-gradient(135deg, #0f4c81, #0369a1);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .eq-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .eq-box.highlight .eq-label {
+      color: #bae6fd;
+    }
+
+    .eq-val {
+      font-size: clamp(20px, 2.2vw, 27px);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .eq-box.highlight .eq-val {
+      color: #ffffff;
+    }
+
+    .eq-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .eq-box.highlight .eq-desc {
+      color: #e0f2fe;
+    }
+
+    .eq-op {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-card h4 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Slide 5 Forecast */
+    .factor-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .factor-box.pos {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #134e4a;
+    }
+
+    .factor-box.neg {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #881337;
+    }
+
+    .factor-box h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .factor-box ul {
+      padding-left: 18px;
+    }
+
+    .scenario-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sc-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .sc-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* Bottom controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 420px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; }
+      .slide { min-height: 620px; }
+      .slide-cover { padding: 36px 28px; }
+      .slide-header, .slide-body, .slide-footer { padding-left: 22px; padding-right: 22px; }
+      .grid-2, .grid-equal, .grid-3, .equation-flow {
+        grid-template-columns: 1fr;
+      }
+      .eq-op { transform: rotate(90deg); }
+    }
+
+    /* Print styles (all slides one per page) */
+    @media print {
+      html, body { background: #fff; overflow: visible; height: auto; }
+      .topbar, .controls { display: none !important; }
+      .app-shell { padding: 0; max-width: none; height: auto; }
+      .stage { display: block; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        height: 190mm;
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>經濟實證發展與理論｜第五組</span>
+      </div>
+      <nav class="nav-pills" aria-label="簡報導覽">
+        <button class="nav-pill active" data-slide="0">封面</button>
+        <button class="nav-pill" data-slide="1">1/5 數據解讀</button>
+        <button class="nav-pill" data-slide="2">2/5 風險觀點</button>
+        <button class="nav-pill" data-slide="3">3/5 預期落差</button>
+        <button class="nav-pill" data-slide="4">4/5 預測邏輯</button>
+        <button class="nav-pill" data-slide="5">5/5 情境預測</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnPrint" title="列印或輸出 PDF">列印 / PDF</button>
+        <button class="icon-btn" id="btnFullscreen" title="切換全螢幕 (F)">全螢幕</button>
+      </div>
+    </header>
+
+    <!-- Slide Stage -->
+    <main class="stage">
+      <!-- Slide 0: Cover -->
+      <section class="slide slide-cover active" id="slide-0">
+        <div class="cover-top">
+          <span class="cover-badge">經濟實證發展與理論 ｜ 期末成果發表</span>
+        </div>
+        <div class="cover-mid">
+          <p class="cover-eyebrow">2026 年 11 月即時數據分析與 12 月走勢預測</p>
+          <h1 class="cover-title">
+            台灣外銷訂單：<br />
+            <span>AI 算力需求</span>下的外貿動能
+          </h1>
+          <p class="cover-course">淡江大學 《AI 與經濟研究報告》專題簡報網頁版</p>
+        </div>
+        <div class="cover-bot">
+          <div>
+            <div class="cover-meta-strong">第五組｜413570465 李孝穠、413540237 吳安榆</div>
+            <div>報告日期：2026 年 12 月 31 日</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="cover-meta-strong">資料來源</div>
+            <div>經濟部統計處、財政部</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 1/5 -->
+      <section class="slide" id="slide-1">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">一、AI 如何解讀 11 月外銷訂單？</div>
+            <h2 class="slide-title">AI 算力需求，推升 11 月外貿動能</h2>
+          </div>
+          <span class="slide-page-badge">1 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div class="kpi-banner">
+            <div>
+              <div style="font-size: 13px; opacity: 0.9;">2026 年 11 月外銷訂單總額</div>
+              <div class="kpi-value">1,309.8 億美元</div>
+              <div class="kpi-pills">
+                <span class="kpi-pill">年增 79.4%</span>
+                <span class="kpi-pill">月增 5.8%</span>
+                <span class="kpi-pill">連續 22 個月正成長</span>
+              </div>
+            </div>
+            <div class="kpi-note">
+              受惠於 AI 伺服器與雲端基礎設施擴建，單月接單金額再創歷史新高，呈現雙引擎高度集中並帶動部分傳產外溢回溫之格局。
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">2026 年 11 月各貨品接單金額（億美元）與年增率</div>
+              <div class="chart-box">
+                <canvas id="chartProducts"></canvas>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;">
+              <div class="insight-card">
+                <h4>雙引擎高度集中（占整體 82.0%）</h4>
+                <p>
+                  電子產品（578.4 億美元，+104.9%）與資通訊產品（496.2 億美元，+85.1%）雙創歷史新高，合計達 <strong>1,074.6 億美元</strong>。
+                </p>
+                <div class="tag-row">
+                  <span class="tag up">電子 +104.9%</span>
+                  <span class="tag up">資通訊 +85.1%</span>
+                  <span class="tag down">光學器材 -2.9%</span>
+                </div>
+              </div>
+
+              <div class="insight-card teal">
+                <h4>半導體建廠外溢效應帶動傳產回溫</h4>
+                <p>
+                  傳統貨品 11 月合計達 <strong>218.3 億美元（+28.4%）</strong>，其中化學品、機械與基本金屬同步受惠於擴廠與原物料需求。
+                </p>
+                <div class="tag-row">
+                  <span class="tag up">化學品 +35.1%</span>
+                  <span class="tag up">機械 +35.0%</span>
+                  <span class="tag up">基本金屬 +25.6%</span>
+                </div>
+              </div>
+
+              <div class="insight-card" style="border-left-color: #64748b;">
+                <h4>結構分化觀察</h4>
+                <p>
+                  光學器材接單僅 16.9 億美元（年減 2.9%），占整體 1.3%，顯示科技景氣並非全面齊揚，面板終端需求仍相對疲弱。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>台灣外銷訂單：AI 算力需求下的外貿動能</span>
+          <span>資料來源：經濟部統計處、財政部</span>
+        </div>
+      </section>
+
+      <!-- Slide 2/5 -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">二、自己的看法</div>
+            <h2 class="slide-title">AI 帶來機會，也放大依賴風險</h2>
+          </div>
+          <span class="slide-page-badge">2 / 5</span>
+        </div>
+        <div class="slide-body" style="justify-content: space-between;">
+          <div class="grid-equal" style="flex: 1; align-items: stretch;">
+            <div class="panel-opp">
+              <div class="panel-title">
+                <span>機會面：外銷成長與產業升級</span>
+                <span style="font-size: 13px; background: #ccfbf1; padding: 4px 10px; border-radius: 999px;">成長動能</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>AI 發展為台灣創造外銷成長與產業升級機會</strong>，推升整體高附加價值供應鏈地位。</li>
+                <li>從 2026 年 11 月數據顯示，整體外銷訂單<strong>年增 79.4%</strong>，不僅核心科技表現亮眼，<strong>化學品（+35.1%）、機械（+35.0%）與基本金屬（+25.6%）</strong>也受惠於擴廠外溢效應。</li>
+              </ul>
+              <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                <div style="background: #ffffff; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px; text-align: center;">
+                  <div style="font-size: 20px; font-weight: 800; color: #0f766e;">+79.4%</div>
+                  <div style="font-size: 12px; color: #475569;">整體訂單年增</div>
+                </div>
+                <div style="background: #ffffff; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px; text-align: center;">
+                  <div style="font-size: 20px; font-weight: 800; color: #0f766e;">+35.1%</div>
+                  <div style="font-size: 12px; color: #475569;">化學品年增</div>
+                </div>
+                <div style="background: #ffffff; border: 1px solid #99f6e4; border-radius: 10px; padding: 12px; text-align: center;">
+                  <div style="font-size: 20px; font-weight: 800; color: #0f766e;">+35.0%</div>
+                  <div style="font-size: 12px; color: #475569;">機械年增</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-risk">
+              <div class="panel-title">
+                <span>風險面：科技需求高度集中</span>
+                <span style="font-size: 13px; background: #ffe4e6; padding: 4px 10px; border-radius: 999px;">結構脆弱</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>電子產品與資訊通信產品合計約占 82%</strong>，科技產業對台灣出口影響極大；但<strong>光學器材訂單仍年減 2.9%</strong>，代表並非所有產業都有同樣好的表現。</li>
+                <li>若未來 <strong>AI 需求減少或市場需求改變</strong>（例如資本支出週期放緩），可能對台灣經濟造成較大衝擊。</li>
+              </ul>
+              <div style="margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div style="background: #ffffff; border: 1px solid #fecdd3; border-radius: 10px; padding: 12px; text-align: center;">
+                  <div style="font-size: 20px; font-weight: 800; color: #be123c;">82.0%</div>
+                  <div style="font-size: 12px; color: #475569;">雙科技引擎集中度</div>
+                </div>
+                <div style="background: #ffffff; border: 1px solid #fecdd3; border-radius: 10px; padding: 12px; text-align: center;">
+                  <div style="font-size: 20px; font-weight: 800; color: #be123c;">-2.9%</div>
+                  <div style="font-size: 12px; color: #475569;">光學器材年減率</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conclusion-bar">
+            <span class="conclusion-label">我們的結論</span>
+            <span>除了發展 AI 相關產業，也應該重視其他產業的發展，提升經濟結構韌性，降低單一需求反轉的衝擊。</span>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>台灣外銷訂單：AI 算力需求下的外貿動能</span>
+          <span>第五組觀點整理</span>
+        </div>
+      </section>
+
+      <!-- Slide 3/5 -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">三、當期公布資料與市場原預期的落差與解釋</div>
+            <h2 class="slide-title">實際公布值，突破預期上限 122.8 億美元</h2>
+          </div>
+          <span class="slide-page-badge">3 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">市場原預期區間 vs. 實際公布值（億美元）</div>
+              <div class="chart-box">
+                <canvas id="chartSurprise"></canvas>
+              </div>
+              <div class="surprise-stat">
+                <div>
+                  <div style="font-size: 13px; color: #78350f; font-weight: 700;">原預期 1,150.0～1,187.0 億美元｜實際公布 1,309.8 億美元</div>
+                  <div style="font-size: 12.5px; color: #92400e;">高出預期上限 122.8 億美元，大幅優於市場與官方原先估計</div>
+                </div>
+                <div class="big">+10.3%</div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+              <div class="reason-card">
+                <div class="reason-num">01</div>
+                <div>
+                  <h4>淡季不淡</h4>
+                  <p>北美雲端大廠自研晶片（ASIC）持續擴大下單，台灣 IC 設計業者成功切入上游供應鏈，打破傳統季節性循環。</p>
+                </div>
+              </div>
+
+              <div class="reason-card">
+                <div class="reason-num">02</div>
+                <div>
+                  <h4>產品高值化</h4>
+                  <p>AI 伺服器由零組件轉向「<strong>整櫃（Rack）組裝出貨</strong>」，組裝複雜度與整合價值顯著推升平均單價（ASP）。</p>
+                </div>
+              </div>
+
+              <div class="reason-card">
+                <div class="reason-num">03</div>
+                <div>
+                  <h4>年底備貨強勁</h4>
+                  <p>美國 11 月接單金額達 <strong>560.1 億美元（年增 96.9%）</strong>，連續四個月創歷史新高，單一市場動能極為強勁。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>台灣外銷訂單：AI 算力需求下的外貿動能</span>
+          <span>資料來源：經濟部統計處（原預期區間為 11 月公布前預估）</span>
+        </div>
+      </section>
+
+      <!-- Slide 4/5 -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">四、預測方式與邏輯推理</div>
+            <h2 class="slide-title">基期墊高下的高檔修正，不是反轉</h2>
+          </div>
+          <span class="slide-page-badge">4 / 5</span>
+        </div>
+        <div class="slide-body" style="justify-content: space-between;">
+          <div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px;">
+              總量目標反推（Top-Down 數據推演）
+            </div>
+            <div class="equation-flow">
+              <div class="eq-box">
+                <div class="eq-label">全年預估目標</div>
+                <div class="eq-val">11,971 ～ 12,010 億</div>
+                <div class="eq-desc">經濟部預估 2026 全年外銷訂單總額（美元）</div>
+              </div>
+              <div class="eq-op">−</div>
+              <div class="eq-box">
+                <div class="eq-label">扣除 1～11 月累計</div>
+                <div class="eq-val">10,740.0 億美元</div>
+                <div class="eq-desc">前 11 月已實現累計接單金額（年增 60.9%）</div>
+              </div>
+              <div class="eq-op">=</div>
+              <div class="eq-box highlight">
+                <div class="eq-label">12 月隱含基準區間</div>
+                <div class="eq-val">1,231 ～ 1,270 億</div>
+                <div class="eq-desc">由全年目標反推之 12 月官方基準區間（美元）</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px;">
+              邏輯推理三步驟（Bottom-Up 動能與基期修正）
+            </div>
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-badge">步驟一</span>
+                <h4>總量目標反推</h4>
+                <p>以經濟部全年預估扣除前 11 月累計，先鎖定 12 月官方基準區間（<strong>1,231～1,270 億美元</strong>），確立推估錨點。</p>
+              </div>
+              <div class="step-card">
+                <span class="step-badge">步驟二</span>
+                <h4>正負動能修正</h4>
+                <p>歐美年底結帳與春節提前備貨（正向），抵銷 11 月極高基期與東協晶片管制審查（負向），判斷維持高檔震盪。</p>
+              </div>
+              <div class="step-card">
+                <span class="step-badge">步驟三</span>
+                <h4>基期效應換算</h4>
+                <p>去年 12 月基期已墊高至 <strong>762.0 億美元</strong>，推估年增率將由 79.4% 收斂至 <strong>62%～68%</strong> 區間。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 20px; background: #f0f9ff; border-color: #bae6fd;">
+            <div style="font-size: 14px; color: #0c4a6e;">
+              <strong>檢核重點：</strong>以去年 12 月基期 762.0 億美元計算，62%～68% 年增率對應之接單規模為 <strong>1,234.4～1,280.2 億美元</strong>，與 Top-Down 區間高度重疊。
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>台灣外銷訂單：AI 算力需求下的外貿動能</span>
+          <span>方法論：Top-Down 總量反推 × Bottom-Up 因子修正</span>
+        </div>
+      </section>
+
+      <!-- Slide 5/5 -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">五、具體預測結果與依據</div>
+            <h2 class="slide-title">AI 動能仍在，但 11 月的極端增速將收斂</h2>
+          </div>
+          <span class="slide-page-badge">5 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div class="kpi-banner" style="padding: 15px 24px;">
+            <div>
+              <div style="font-size: 13px; opacity: 0.9;">12 月基準預測值（中性情境中位數）</div>
+              <div class="kpi-value" style="font-size: 36px;">1,255 億美元</div>
+            </div>
+            <div class="kpi-pills" style="margin-top: 0;">
+              <span class="kpi-pill">預估月減 4.2%</span>
+              <span class="kpi-pill">預估年增 64.7%</span>
+              <span class="kpi-pill" style="background: rgba(254, 240, 138, 0.25); color: #fef08a;">中性情境機率 55%</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">2026 年 12 月外銷訂單三情境預測區間（億美元）</div>
+              <div class="chart-box">
+                <canvas id="chartScenarios"></canvas>
+              </div>
+              <div class="scenario-legend">
+                <div class="sc-item" style="border-left: 4px solid #0d9488;">
+                  <strong style="color: #0f766e;">樂觀情境（25%）</strong>
+                  1,280～1,315 億美元
+                </div>
+                <div class="sc-item" style="border-left: 4px solid #0284c7;">
+                  <strong style="color: #0369a1;">中性基準（55%）</strong>
+                  1,235～1,275 億美元
+                </div>
+                <div class="sc-item" style="border-left: 4px solid #f59e0b;">
+                  <strong style="color: #b45309;">悲觀情境（20%）</strong>
+                  1,180～1,220 億美元
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;">
+              <div class="factor-box pos">
+                <h4>正向支撐因素</h4>
+                <ul>
+                  <li>AI 伺服器與 ASIC 需求延續</li>
+                  <li>歐美年底結帳</li>
+                  <li>2027 年初春節提前備貨</li>
+                </ul>
+              </div>
+
+              <div class="factor-box neg">
+                <h4>負向干擾因素</h4>
+                <ul>
+                  <li>11 月已創歷史高峰，基期墊高</li>
+                  <li>美國對東協晶片出口許可審查恐致訂單遞延</li>
+                </ul>
+              </div>
+
+              <div class="conclusion-bar" style="padding: 15px 18px; font-size: 14.5px;">
+                <span class="conclusion-label">最終判斷</span>
+                <span>中性情境機率最高（55%），AI 動能仍在，但 11 月的極端增速將收斂。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>台灣外銷訂單：AI 算力需求下的外貿動能</span>
+          <span>機率加權期望值驗證：1,254.6 億美元（對齊基準預測 1,255 億）</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="controls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="btnPrev" disabled>← 上一頁</button>
+        <button class="ctrl-btn" id="btnNext">下一頁 →</button>
+      </div>
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="ctrl-group">
+        <span id="slideCounter">第 1 / 6 張（封面）</span>
+        <span style="opacity: 0.65;">｜ 鍵盤 ← → 翻頁・F 全螢幕</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const btnPrint = document.getElementById('btnPrint');
+
+    const slideLabels = [
+      '第 1 / 6 張（封面）',
+      '第 2 / 6 張（1/5）',
+      '第 3 / 6 張（2/5）',
+      '第 4 / 6 張（3/5）',
+      '第 5 / 6 張（4/5）',
+      '第 6 / 6 張（5/5）'
+    ];
+
+    let current = 0;
+    const chartsInitialized = {};
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      navPills[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      navPills[current].classList.add('active');
+
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === slides.length - 1;
+      progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+      slideCounter.textContent = slideLabels[current];
+
+      initChartForSlide(current);
+    }
+
+    function initChartForSlide(idx) {
+      if (typeof Chart === 'undefined') return;
+      if (idx === 1 && !chartsInitialized.products) {
+        chartsInitialized.products = true;
+        const yoyLabels = ['+104.9%', '+85.1%', '+28.4%', '-2.9%'];
+        const shareLabels = ['44.2%', '37.9%', '16.7%', '1.3%'];
+        new Chart(document.getElementById('chartProducts'), {
+          type: 'bar',
+          data: {
+            labels: ['電子產品', '資通訊產品', '傳統貨品', '光學器材'],
+            datasets: [{
+              label: '接單金額（億美元）',
+              data: [578.4, 496.2, 218.3, 16.9],
+              backgroundColor: ['#0f4c81', '#0284c7', '#0d9488', '#e11d48'],
+              borderRadius: 8,
+              barThickness: 42
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const i = ctx.dataIndex;
+                    return ` ${ctx.parsed.y.toFixed(1)} 億美元（占 ${shareLabels[i]}｜年增率 ${yoyLabels[i]}）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 680,
+                title: { display: true, text: '億美元' },
+                grid: { color: '#e2e8f0' }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          },
+          plugins: [{
+            id: 'barValueLabels',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              chart.data.datasets[0].data.forEach((val, i) => {
+                const meta = chart.getDatasetMeta(0).data[i];
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(`${val.toFixed(1)} 億`, meta.x, meta.y - 18);
+                ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+                ctx.fillStyle = yoyLabels[i].startsWith('-') ? '#be123c' : '#0f766e';
+                ctx.fillText(`(${yoyLabels[i]})`, meta.x, meta.y - 4);
+                ctx.restore();
+              });
+            }
+          }]
+        });
+      }
+
+      if (idx === 3 && !chartsInitialized.surprise) {
+        chartsInitialized.surprise = true;
+        new Chart(document.getElementById('chartSurprise'), {
+          type: 'bar',
+          data: {
+            labels: ['預期區間下限', '預期區間上限', '11 月實際公布'],
+            datasets: [{
+              label: '金額（億美元）',
+              data: [1150.0, 1187.0, 1309.8],
+              backgroundColor: ['#94a3b8', '#64748b', '#0284c7'],
+              borderRadius: 8,
+              barThickness: 54
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.dataIndex === 2) {
+                      return ` 1,309.8 億美元（高出預期上限 122.8 億美元 / +10.3%）`;
+                    }
+                    return ` ${ctx.parsed.y.toLocaleString('en-US', { minimumFractionDigits: 1 })} 億美元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 1050,
+                max: 1380,
+                title: { display: true, text: '億美元' },
+                grid: { color: '#e2e8f0' }
+              },
+              x: { grid: { display: false } }
+            }
+          },
+          plugins: [{
+            id: 'surpriseLabels',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              chart.data.datasets[0].data.forEach((val, i) => {
+                const meta = chart.getDatasetMeta(0).data[i];
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+                ctx.fillStyle = i === 2 ? '#0369a1' : '#334155';
+                ctx.fillText(val.toLocaleString('en-US', { minimumFractionDigits: 1 }), meta.x, meta.y - 8);
+                ctx.restore();
+              });
+            }
+          }]
+        });
+      }
+
+      if (idx === 5 && !chartsInitialized.scenarios) {
+        chartsInitialized.scenarios = true;
+        new Chart(document.getElementById('chartScenarios'), {
+          type: 'bar',
+          data: {
+            labels: ['樂觀情境 (25%)', '中性基準 (55%)', '悲觀情境 (20%)'],
+            datasets: [{
+              label: '預測區間（億美元）',
+              data: [[1280, 1315], [1235, 1275], [1180, 1220]],
+              backgroundColor: ['#0d9488', '#0284c7', '#f59e0b'],
+              borderRadius: 8,
+              barThickness: 32
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const [low, high] = ctx.raw;
+                    return ` 預測區間：${low.toLocaleString()} ～ ${high.toLocaleString()} 億美元`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 1150,
+                max: 1350,
+                ticks: { stepSize: 50 },
+                title: { display: true, text: '億美元' },
+                grid: { color: '#e2e8f0' }
+              },
+              y: { grid: { display: false } }
+            }
+          },
+          plugins: [{
+            id: 'baselineLine',
+            afterDatasetsDraw(chart) {
+              const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+              const xPos = x.getPixelForValue(1255);
+              ctx.save();
+              ctx.beginPath();
+              ctx.setLineDash([6, 4]);
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = '#be123c';
+              ctx.moveTo(xPos, top);
+              ctx.lineTo(xPos, bottom);
+              ctx.stroke();
+
+              ctx.setLineDash([]);
+              ctx.fillStyle = '#be123c';
+              ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('基準預測 1,255 億', xPos, top - 6);
+              ctx.restore();
+            }
+          }]
+        });
+      }
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(current - 1));
+    btnNext.addEventListener('click', () => goToSlide(current + 1));
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => goToSlide(Number(pill.dataset.slide)));
+    });
+
+    btnFullscreen.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    btnPrint.addEventListener('click', () => {
+      [1, 3, 5].forEach(initChartForSlide);
+      setTimeout(() => window.print(), 250);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(current - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        btnFullscreen.click();
+      }
+    });
+  </script>
+</body>
+</html>
